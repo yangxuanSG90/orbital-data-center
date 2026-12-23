@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    background: #0f172a;
+    color: #cbd5e1;
+    font-family: 'Sora', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.35);
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0f172a; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/*
+ * Hex color tokens — referenced by SVG attributes (stroke/fill) and recharts
+ * inline styles in the Thermal Prediction page.
+ */
+:root {
+  --hex-bg: #0f172a;            /* slate-900 — page background */
+  --hex-bg-raised: #1e293b;     /* slate-800 — card surface */
+  --hex-bg-panel: #1e293b;      /* slate-800 — panel surface */
+  --hex-bg-edge: #334155;       /* slate-700 — borders, grid lines */
+  --hex-ink: #ffffff;           /* primary text */
+  --hex-ink-muted: #cbd5e1;     /* slate-300 — body text */
+  --hex-ink-dim: #94a3b8;       /* slate-400 — labels, hints */
+  --hex-accent: #38bdf8;        /* aerospace cyan accent */
+  --hex-accent-hot: #ef4444;    /* thermal hot / critical */
+  --hex-accent-good: #4ade80;   /* emerald-400 */
+  --hex-accent-warn: #fbbf24;   /* amber-400 */
+  --hex-accent-crit: #f87171;   /* red-400 — alarm */
+  --hex-accent-cool: #34d399;   /* emerald-400 */
+  --hex-accent-liquid: #38bdf8; /* sky-400 — coolant */
+  --hex-accent-air: #c084fc;    /* violet-400 */
+}
+
+.panel {
+  background: var(--hex-bg-panel);
+  border: 1px solid var(--hex-bg-edge);
+}
